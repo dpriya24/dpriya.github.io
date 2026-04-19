@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Debashree Priya Sahoo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<style>
+  :root {
+    --bg: #080f1e;
+    --bg2: #0d1829;
+    --surface: #111e35;
+    --border: rgba(126,184,247,0.12);
+    --accent: #7eb8f7;
+    --accent2: #3a7bd5;
+    --accent-dim: rgba(126,184,247,0.15);
+    --text: #e8f0fe;
+    --text-muted: #7a96c2;
+    --text-dim: #3d5a8a;
+    --heading: #Syne;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  h1,h2,h3,h4 { font-family: 'Syne', sans-serif; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 48px;
+    background: rgba(8,15,30,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo { font-family:'Syne',sans-serif; font-weight:800; font-size:18px; letter-spacing:-0.5px; color:var(--text); text-decoration:none; }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display:flex; gap:32px; list-style:none; }
+  .nav-links a { color:var(--text-muted); text-decoration:none; font-size:14px; font-weight:500; letter-spacing:0.5px; transition:color 0.2s; }
+  .nav-links a:hover { color:var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-canvas { position:absolute; inset:0; z-index:0; }
+  .hero-content { position:relative; z-index:2; max-width:900px; }
+  .hero-label {
+    font-size:13px; font-weight:600; letter-spacing:3px; text-transform:uppercase;
+    color:var(--accent); margin-bottom:24px; display:flex; align-items:center; gap:12px;
+  }
+  .hero-label::before { content:''; display:block; width:32px; height:1px; background:var(--accent); }
+  .hero-name {
+    font-family:'Syne',sans-serif; font-weight:800;
+    font-size: clamp(52px, 8vw, 110px);
+    line-height: 0.95;
+    letter-spacing: -2px;
+    color: var(--text);
+    margin-bottom: 32px;
+  }
+  .hero-name .line2 { color: var(--accent); }
+  .hero-tagline {
+    font-size:18px; color:var(--text-muted); font-weight:400;
+    margin-bottom:48px; max-width:540px;
+  }
+  .hero-stats {
+    display: flex; gap:48px; margin-bottom:56px;
+  }
+  .stat-item { }
+  .stat-num { font-family:'Syne',sans-serif; font-size:36px; font-weight:800; color:var(--accent); line-height:1; }
+  .stat-label { font-size:12px; color:var(--text-dim); font-weight:500; letter-spacing:1px; text-transform:uppercase; margin-top:4px; }
+  .hero-actions { display:flex; gap:16px; align-items:center; }
+  .btn-primary {
+    background:var(--accent); color:var(--bg); font-family:'Syne',sans-serif;
+    font-weight:700; font-size:14px; letter-spacing:1px; text-transform:uppercase;
+    padding:14px 32px; border:none; cursor:pointer; text-decoration:none;
+    transition: all 0.2s; clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  }
+  .btn-primary:hover { background:#a8d4ff; transform:translateY(-2px); }
+  .btn-secondary {
+    border:1px solid var(--border); color:var(--text-muted); background:transparent;
+    font-family:'Syne',sans-serif; font-weight:600; font-size:14px; letter-spacing:1px;
+    text-transform:uppercase; padding:13px 32px; cursor:pointer; text-decoration:none;
+    transition:all 0.2s;
+  }
+  .btn-secondary:hover { border-color:var(--accent); color:var(--accent); }
+
+  /* PROFILE PHOTO */
+  .hero-photo-area {
+    position:absolute; right:80px; top:50%; transform:translateY(-50%);
+    z-index:2;
+  }
+  .photo-frame {
+    width:280px; height:340px;
+    border:1px solid var(--border);
+    position:relative;
+    overflow:hidden;
+    clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+  }
+  .photo-frame img { width:100%; height:100%; object-fit:cover; }
+  .photo-placeholder {
+    width:100%; height:100%;
+    background: var(--surface);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:12px;
+    cursor:pointer;
+  }
+  .photo-placeholder-icon { font-size:40px; opacity:0.3; }
+  .photo-placeholder p { font-size:12px; color:var(--text-dim); font-weight:500; letter-spacing:1px; text-align:center; line-height:1.5; }
+  .photo-frame-accent {
+    position:absolute; bottom:-16px; right:-16px;
+    width:80px; height:80px;
+    border:1px solid var(--accent);
+    opacity:0.3;
+  }
+
+  /* SECTIONS */
+  section { padding: 100px 48px; }
+  .section-label {
+    font-size:12px; font-weight:600; letter-spacing:4px; text-transform:uppercase;
+    color:var(--accent); margin-bottom:16px; display:flex; align-items:center; gap:12px;
+  }
+  .section-label::before { content:''; display:inline-block; width:24px; height:1px; background:var(--accent); }
+  .section-title {
+    font-family:'Syne',sans-serif; font-weight:800;
+    font-size: clamp(36px, 5vw, 64px);
+    letter-spacing:-1px; line-height:1.05;
+    color:var(--text); margin-bottom:60px;
+  }
+  .section-title span { color:var(--accent); }
+
+  /* ABOUT */
+  .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:start; }
+  .about-text { font-size:18px; color:var(--text-muted); line-height:1.8; }
+  .about-text p { margin-bottom:20px; }
+  .about-highlights { display:flex; flex-direction:column; gap:24px; }
+  .highlight-card {
+    background:var(--surface); border:1px solid var(--border);
+    padding:24px 28px;
+    position:relative;
+  }
+  .highlight-card::before {
+    content:''; position:absolute; top:0; left:0; width:3px; height:100%;
+    background:var(--accent);
+  }
+  .highlight-card h4 { font-family:'Syne',sans-serif; font-weight:700; font-size:15px; color:var(--text); margin-bottom:6px; }
+  .highlight-card p { font-size:14px; color:var(--text-muted); }
+
+  /* EXPERIENCE */
+  .experience-list { display:flex; flex-direction:column; gap:0; }
+  .exp-item {
+    display:grid; grid-template-columns:200px 1fr;
+    gap:40px;
+    padding:40px 0;
+    border-bottom:1px solid var(--border);
+    position:relative;
+  }
+  .exp-item:first-child { border-top:1px solid var(--border); }
+  .exp-meta { }
+  .exp-date { font-size:13px; color:var(--accent); font-weight:600; letter-spacing:1px; margin-bottom:8px; }
+  .exp-company { font-size:13px; color:var(--text-muted); line-height:1.5; }
+  .exp-body h3 { font-family:'Syne',sans-serif; font-weight:700; font-size:22px; color:var(--text); margin-bottom:16px; }
+  .exp-body ul { list-style:none; display:flex; flex-direction:column; gap:10px; }
+  .exp-body li { font-size:15px; color:var(--text-muted); padding-left:20px; position:relative; line-height:1.6; }
+  .exp-body li::before { content:'→'; position:absolute; left:0; color:var(--accent); font-size:12px; top:3px; }
+
+  /* PROJECTS */
+  .projects-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(340px, 1fr)); gap:2px; }
+  .project-card {
+    background:var(--surface); border:1px solid var(--border);
+    padding:36px 32px;
+    cursor:pointer;
+    transition:all 0.3s;
+    position:relative;
+    overflow:hidden;
+  }
+  .project-card::after {
+    content:''; position:absolute; bottom:0; left:0; right:0; height:2px;
+    background: linear-gradient(90deg, var(--accent2), var(--accent));
+    transform:scaleX(0); transform-origin:left; transition:transform 0.3s;
+  }
+  .project-card:hover { background:#151f35; border-color:rgba(126,184,247,0.3); }
+  .project-card:hover::after { transform:scaleX(1); }
+  .project-tag {
+    font-size:11px; font-weight:600; letter-spacing:2px; text-transform:uppercase;
+    color:var(--accent); margin-bottom:16px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .project-card h3 { font-family:'Syne',sans-serif; font-weight:700; font-size:20px; color:var(--text); margin-bottom:12px; line-height:1.3; }
+  .project-card p { font-size:14px; color:var(--text-muted); line-height:1.7; margin-bottom:20px; }
+  .project-metrics { display:flex; gap:16px; flex-wrap:wrap; margin-bottom:20px; }
+  .metric-pill {
+    font-size:12px; font-weight:600; color:var(--accent);
+    background:var(--accent-dim); padding:4px 12px;
+    border:1px solid rgba(126,184,247,0.2);
+  }
+  .project-link {
+    font-size:13px; font-weight:600; color:var(--accent); text-decoration:none;
+    display:inline-flex; align-items:center; gap:6px; letter-spacing:0.5px;
+    transition:gap 0.2s;
+  }
+  .project-link:hover { gap:10px; }
+
+  /* SKILLS */
+  .skills-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:2px; }
+  .skill-group {
+    background:var(--surface); border:1px solid var(--border);
+    padding:32px 28px;
+  }
+  .skill-group h4 {
+    font-family:'Syne',sans-serif; font-weight:700; font-size:16px;
+    color:var(--accent); margin-bottom:20px; letter-spacing:0.5px;
+  }
+  .skill-tags { display:flex; flex-wrap:wrap; gap:8px; }
+  .skill-tag {
+    font-size:13px; color:var(--text-muted); font-weight:500;
+    background:rgba(126,184,247,0.06); border:1px solid var(--border);
+    padding:6px 14px;
+  }
+
+  /* EDUCATION */
+  .edu-list { display:flex; flex-direction:column; gap:2px; }
+  .edu-item {
+    background:var(--surface); border:1px solid var(--border);
+    padding:32px 36px;
+    display:grid; grid-template-columns:1fr auto;
+    gap:24px; align-items:center;
+  }
+  .edu-degree { font-family:'Syne',sans-serif; font-weight:700; font-size:18px; color:var(--text); margin-bottom:8px; }
+  .edu-school { font-size:15px; color:var(--text-muted); margin-bottom:6px; }
+  .edu-detail { font-size:13px; color:var(--text-dim); }
+  .edu-score { font-family:'Syne',sans-serif; font-weight:800; font-size:32px; color:var(--accent); text-align:right; }
+  .edu-score span { display:block; font-size:12px; font-weight:500; color:var(--text-dim); letter-spacing:1px; text-transform:uppercase; margin-top:2px; }
+
+  /* ACHIEVEMENTS */
+  .achievements-list { display:flex; flex-direction:column; gap:2px; }
+  .achievement-item {
+    background:var(--surface); border:1px solid var(--border);
+    padding:24px 32px;
+    display:flex; align-items:center; gap:24px;
+  }
+  .achievement-num {
+    font-family:'Syne',sans-serif; font-weight:800; font-size:48px;
+    color:var(--border); min-width:60px; line-height:1;
+  }
+  .achievement-text { font-size:16px; color:var(--text-muted); }
+
+  /* CONTACT */
+  .contact-inner {
+    display:grid; grid-template-columns:1fr 1fr;
+    gap:80px; align-items:center;
+  }
+  .contact-links { display:flex; flex-direction:column; gap:16px; }
+  .contact-link {
+    display:flex; align-items:center; gap:16px;
+    padding:20px 24px;
+    background:var(--surface); border:1px solid var(--border);
+    text-decoration:none; color:var(--text);
+    transition:all 0.2s;
+  }
+  .contact-link:hover { border-color:var(--accent); color:var(--accent); }
+  .contact-link-icon { font-size:20px; width:24px; text-align:center; }
+  .contact-link-label { font-size:14px; font-weight:500; }
+  .contact-text { font-size:20px; color:var(--text-muted); line-height:1.8; }
+  .contact-text strong { color:var(--text); font-weight:600; }
+
+  /* FOOTER */
+  footer {
+    padding:40px 48px;
+    border-top:1px solid var(--border);
+    display:flex; justify-content:space-between; align-items:center;
+  }
+  footer p { font-size:13px; color:var(--text-dim); }
+
+  /* TWEAKS PANEL */
+  .tweaks-panel {
+    position:fixed; bottom:24px; right:24px; z-index:999;
+    background:var(--bg2); border:1px solid var(--border);
+    padding:24px; width:280px;
+    display:none;
+    flex-direction:column; gap:16px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+  }
+  .tweaks-panel.active { display:flex; }
+  .tweaks-panel h3 { font-family:'Syne',sans-serif; font-weight:700; font-size:14px; color:var(--accent); letter-spacing:2px; text-transform:uppercase; margin-bottom:4px; }
+  .tweak-row { display:flex; flex-direction:column; gap:6px; }
+  .tweak-label { font-size:12px; color:var(--text-muted); font-weight:500; }
+  .tweak-row select, .tweak-row input[type=range] { width:100%; background:var(--surface); border:1px solid var(--border); color:var(--text); padding:6px 10px; font-family:'Space Grotesk',sans-serif; font-size:13px; }
+  .tweak-row input[type=range] { padding:4px 0; }
+  .tweak-file-btn {
+    width:100%; background:var(--surface); border:1px solid var(--border);
+    color:var(--text-muted); padding:10px; font-size:12px; font-family:'Space Grotesk',sans-serif;
+    cursor:pointer; text-align:center; letter-spacing:1px; text-transform:uppercase; font-weight:600;
+  }
+  .tweak-file-btn:hover { border-color:var(--accent); color:var(--accent); }
+  .tweak-divider { height:1px; background:var(--border); }
+</style>
+</head>
+<body>
+
+<script type="text/babel">
+
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "accentColor": "#7eb8f7",
+  "fontStyle": "Syne",
+  "density": "comfortable"
+}/*EDITMODE-END*/;
+
+// ── DATA ─────────────────────────────────────────────────────────────────────
+
+const DATA = {
+  name: "Debashree\nPriya Sahoo",
+  tagline: "Risk Analyst · IIT Kanpur · Turning data into decisions",
+  bio: "I'm a quantitative analyst with a B.S.–M.S. in Economic Sciences from IIT Kanpur (CPI 9.75), specializing in credit risk modelling, financial econometrics, and data-driven strategy.",
+  bioPart2: "I blend rigorous statistical methods with business intuition — from building IFRS-9 credit risk models handling 500K+ records, to publishing research on green bond ecosystems across ASEAN markets.",
+  email: "debashreepriya24@gmail.com",
+  phone: "+91-7978857671",
+  linkedin: "https://linkedin.com",
+  github: "https://github.com",
+  paper: "https://doi.org",
+  stats: [
+    { num: "9.75", label: "PG CPI / 10" },
+    { num: "500K+", label: "Records Modelled" },
+    { num: "7", label: "ASEAN Countries" },
+    { num: "40M+", label: "Media Impressions" },
+  ],
+  experience: [
+    {
+      role: "Risk Analyst",
+      company: "Auronova Consulting",
+      date: "2025 – Present",
+      bullets: [
+        "Developed & validated IFRS-9–compliant credit risk models: B-Score, PIT-PD, and Corporate Rating models",
+        "Built 8-factor logistic regression B-Score on 250K+ records using WOE/IV feature selection — 80% Gini, 63% KS",
+        "Developed PIT-PD model using multi-factor OLS regression on 500+ macro variables with MAPE & Scenario analysis",
+        "Designed corporate rating model optimizing weights for 21 financial risk drivers to assign obligor-level ratings",
+      ]
+    },
+    {
+      role: "Business Consulting Intern",
+      company: "M. N. Dastur & Company / Dastur Energy",
+      date: "May – Jul 2024",
+      bullets: [
+        "Conducted CCUS study to decarbonize 3 refineries for India's major oil & gas company",
+        "Identified 10+ products for CO₂ utilization using Product Portfolio Management (PPM)",
+        "Projected USD 1B+ market potential in Bangladesh by 2030, supporting sustainability goals",
+      ]
+    },
+  ],
+  projects: [
+    {
+      tag: "Master Thesis · Published 2025",
+      title: "Green Bond Ecosystem & Clean Energy Financing in ASEAN",
+      desc: "Firm-level analysis of green bond issuers across 7 ASEAN countries. Applied two-stage & PSM matching to estimate greenium by isolating yield differences between green and conventional bonds.",
+      metrics: ["1200+ data points", "Python", "PSM Matching"],
+      link: "https://doi.org",
+      linkLabel: "View Paper →",
+      date: "Dec 2024 – May 2025",
+    },
+    {
+      tag: "ML Project",
+      title: "Credit Risk Modelling",
+      desc: "EDA and feature engineering on 50K+ records. Trained Logistic Regression and XGBoost models with SMOTETomek and Optuna hyperparameter tuning.",
+      metrics: ["ROC/AUC 0.98", "KS 85.8%", "0.94 Recall"],
+      link: "https://github.com",
+      linkLabel: "View on GitHub →",
+      date: "Aug 2024",
+    },
+    {
+      tag: "Product Strategy · Ranked 4th / 30 teams",
+      title: "Product Teardown — WhatsApp Meta AI",
+      desc: "Analyzed user journey and persona research for WhatsApp Meta AI retention. Prioritized top 5 pain points using MoSCoW framework; designed wireframes and GTM strategies.",
+      metrics: ["MoSCoW Framework", "AAAERRR", "MECE"],
+      link: "#",
+      linkLabel: "View Portfolio →",
+      date: "Jun – Jul 2024",
+    },
+    {
+      tag: "Research · IIT Kanpur",
+      title: "Income Inequality vs. Crime Rates in India",
+      desc: "Panel data analysis across Indian states using 2SLS regression to address endogeneity. Established positive correlation between income inequality and crime rates.",
+      metrics: ["R² = 0.82", "p = 0.021", "2SLS"],
+      link: "https://github.com",
+      linkLabel: "View on GitHub →",
+      date: "Jan – Apr 2023",
+    },
+  ],
+  skills: [
+    { category: "Programming", items: ["Python", "SQL", "SAS"] },
+    { category: "Libraries & Tools", items: ["NumPy", "Pandas", "Scikit-Learn", "Matplotlib", "Seaborn", "XGBoost"] },
+    { category: "Analytics & BI", items: ["Power BI", "Tableau", "MS Excel", "Figma", "LATEX"] },
+    { category: "Risk & Finance", items: ["IFRS-9", "Credit Scoring", "WOE/IV", "PSI/CSI", "Logistic Regression", "PIT-PD"] },
+    { category: "Econometrics", items: ["2SLS", "Panel Data", "OLS Regression", "PSM Matching", "Greenium"] },
+    { category: "Courses", items: ["Probability & Statistics", "Intro to ML", "Financial Risk", "Microeconomics", "Econometrics"] },
+  ],
+  education: [
+    { degree: "B.S.–M.S. Economic Sciences", sub: "Minor in Industrial Management Engineering", school: "Indian Institute of Technology, Kanpur", period: "2020–2025", score: "9.75", scoreLabel: "PG CPI" },
+    { degree: "Class 12 · CBSE", sub: "", school: "DAV Public School CSPUR, Bhubaneswar, Odisha", period: "2019", score: "94.8%", scoreLabel: "Percentage" },
+    { degree: "Class 10 · CBSE", sub: "", school: "St. Xavier's High School, Bhubaneswar, Odisha", period: "2017", score: "10/10", scoreLabel: "CGPA" },
+  ],
+  achievements: [
+    "Academic Excellence Award for outstanding performance in 2023–2024 at IIT Kanpur",
+    "National Talent Search Examination (NTSE) Scholarship Awardee, Govt. of India, 2017",
+    "State Rank 3 (Odisha) in Dr. Ambedkar National Online Quiz Competition 2016–2017",
+    "Top 25% in IIT Guwahati Summer Analytics 2023 (6-week ML & Data Science course)",
+    "Secretary, Finance & Analytics Club — boosted participation to 5K+ with 50+ college partnerships",
+  ],
+};
+
+// ── CANVAS BG ────────────────────────────────────────────────────────────────
+function HeroCanvas() {
+  const ref = React.useRef();
+  React.useEffect(() => {
+    const canvas = ref.current;
+    const ctx = canvas.getContext('2d');
+    let raf;
+    let t = 0;
+    function resize() {
+      canvas.width = canvas.offsetWidth;
+      canvas.height = canvas.offsetHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+    function draw() {
+      const w = canvas.width, h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+      // grid
+      ctx.strokeStyle = 'rgba(126,184,247,0.04)';
+      ctx.lineWidth = 1;
+      const gs = 60;
+      for (let x = 0; x < w; x += gs) { ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,h); ctx.stroke(); }
+      for (let y = 0; y < h; y += gs) { ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(w,y); ctx.stroke(); }
+      // dots at intersections
+      for (let x = 0; x < w; x += gs) {
+        for (let y = 0; y < h; y += gs) {
+          const pulse = Math.sin(t * 0.8 + x * 0.01 + y * 0.01) * 0.5 + 0.5;
+          ctx.beginPath();
+          ctx.arc(x, y, 1.5, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(126,184,247,${0.04 + pulse * 0.06})`;
+          ctx.fill();
+        }
+      }
+      // diagonal gradient sweep
+      const grad = ctx.createLinearGradient(w*0.4, 0, w, h*0.6);
+      grad.addColorStop(0, 'rgba(42,107,213,0.12)');
+      grad.addColorStop(1, 'transparent');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+      t += 0.016;
+      raf = requestAnimationFrame(draw);
+    }
+    draw();
+    return () => { cancelAnimationFrame(raf); window.removeEventListener('resize', resize); };
+  }, []);
+  return <canvas ref={ref} className="hero-canvas" style={{width:'100%',height:'100%'}} />;
+}
+
+// ── COMPONENTS ───────────────────────────────────────────────────────────────
+function Nav() {
+  const links = ['About','Experience','Projects','Skills','Education','Contact'];
+  return (
+    <nav>
+      <a href="#" className="nav-logo">DPS<span>.</span></a>
+      <ul className="nav-links">
+        {links.map(l => <li key={l}><a href={`#${l.toLowerCase()}`}>{l}</a></li>)}
+      </ul>
+    </nav>
+  );
+}
+
+function Hero({ profileSrc }) {
+  return (
+    <section className="hero" id="hero" data-screen-label="Hero">
+      <HeroCanvas />
+      <div className="hero-photo-area">
+        <div className="photo-frame">
+          {profileSrc
+            ? <img src={profileSrc} alt="Debashree Priya Sahoo" />
+            : <div className="photo-placeholder">
+                <div className="photo-placeholder-icon">◻</div>
+                <p>Profile photo<br/>Add via Tweaks</p>
+              </div>
+          }
+        </div>
+        <div className="photo-frame-accent" />
+      </div>
+      <div className="hero-content">
+        <div className="hero-label">Portfolio · 2025</div>
+        <h1 className="hero-name">
+          {DATA.name.split('\n').map((l,i) => <div key={i} className={i===1?'line2':''}>{l}</div>)}
+        </h1>
+        <p className="hero-tagline">{DATA.tagline}</p>
+        <div className="hero-stats">
+          {DATA.stats.map((s,i) => (
+            <div className="stat-item" key={i}>
+              <div className="stat-num">{s.num}</div>
+              <div className="stat-label">{s.label}</div>
+            </div>
+          ))}
+        </div>
+        <div className="hero-actions">
+          <a href="#projects" className="btn-primary">View Projects</a>
+          <a href="uploads/cv.pdf" download className="btn-secondary">Download CV</a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function About() {
+  return (
+    <section id="about" style={{background:'var(--bg2)'}} data-screen-label="About">
+      <div className="section-label">About Me</div>
+      <h2 className="section-title">Analyst. Researcher.<br/><span>Problem Solver.</span></h2>
+      <div className="about-grid">
+        <div className="about-text">
+          <p>{DATA.bio}</p>
+          <p>{DATA.bioPart2}</p>
+        </div>
+        <div className="about-highlights">
+          <div className="highlight-card">
+            <h4>Risk Modelling</h4>
+            <p>IFRS-9 credit models, scorecards, PIT-PD with macro variables, corporate rating frameworks</p>
+          </div>
+          <div className="highlight-card">
+            <h4>Research & Econometrics</h4>
+            <p>Published thesis on ASEAN green bond ecosystems; panel data, PSM, 2SLS methods</p>
+          </div>
+          <div className="highlight-card">
+            <h4>ML & Data Engineering</h4>
+            <p>Python pipelines on 500K+ records, XGBoost, Logistic Regression, WOE/IV feature engineering</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Experience() {
+  return (
+    <section id="experience" data-screen-label="Experience">
+      <div className="section-label">Work Experience</div>
+      <h2 className="section-title">Where I've<br/><span>Made Impact.</span></h2>
+      <div className="experience-list">
+        {DATA.experience.map((e,i) => (
+          <div className="exp-item" key={i}>
+            <div className="exp-meta">
+              <div className="exp-date">{e.date}</div>
+              <div className="exp-company">{e.company}</div>
+            </div>
+            <div className="exp-body">
+              <h3>{e.role}</h3>
+              <ul>{e.bullets.map((b,j) => <li key={j}>{b}</li>)}</ul>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Projects() {
+  return (
+    <section id="projects" style={{background:'var(--bg2)'}} data-screen-label="Projects">
+      <div className="section-label">Projects</div>
+      <h2 className="section-title">Selected<br/><span>Work.</span></h2>
+      <div className="projects-grid">
+        {DATA.projects.map((p,i) => (
+          <div className="project-card" key={i}>
+            <div className="project-tag">{p.tag}</div>
+            <h3>{p.title}</h3>
+            <p>{p.desc}</p>
+            <div className="project-metrics">
+              {p.metrics.map((m,j) => <span className="metric-pill" key={j}>{m}</span>)}
+            </div>
+            <a href={p.link} className="project-link" target="_blank" rel="noopener noreferrer">{p.linkLabel}</a>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Skills() {
+  return (
+    <section id="skills" data-screen-label="Skills">
+      <div className="section-label">Skills & Tools</div>
+      <h2 className="section-title">My<br/><span>Toolkit.</span></h2>
+      <div className="skills-grid">
+        {DATA.skills.map((s,i) => (
+          <div className="skill-group" key={i}>
+            <h4>{s.category}</h4>
+            <div className="skill-tags">
+              {s.items.map((t,j) => <span className="skill-tag" key={j}>{t}</span>)}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Education() {
+  return (
+    <section id="education" style={{background:'var(--bg2)'}} data-screen-label="Education">
+      <div className="section-label">Education</div>
+      <h2 className="section-title">Academic<br/><span>Background.</span></h2>
+      <div className="edu-list">
+        {DATA.education.map((e,i) => (
+          <div className="edu-item" key={i}>
+            <div>
+              <div className="edu-degree">{e.degree}</div>
+              {e.sub && <div className="edu-detail" style={{marginBottom:'6px'}}>{e.sub}</div>}
+              <div className="edu-school">{e.school}</div>
+              <div className="edu-detail">{e.period}</div>
+            </div>
+            <div style={{textAlign:'right'}}>
+              <div className="edu-score">{e.score}<span>{e.scoreLabel}</span></div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Achievements() {
+  return (
+    <section id="achievements" data-screen-label="Achievements">
+      <div className="section-label">Achievements</div>
+      <h2 className="section-title">Honours &<br/><span>Recognition.</span></h2>
+      <div className="achievements-list">
+        {DATA.achievements.map((a,i) => (
+          <div className="achievement-item" key={i}>
+            <div className="achievement-num">0{i+1}</div>
+            <div className="achievement-text">{a}</div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Contact() {
+  return (
+    <section id="contact" style={{background:'var(--bg2)'}} data-screen-label="Contact">
+      <div className="section-label">Contact</div>
+      <h2 className="section-title">Let's<br/><span>Connect.</span></h2>
+      <div className="contact-inner">
+        <p className="contact-text">
+          Open to <strong>risk analytics</strong>, <strong>quant research</strong>, and <strong>fintech</strong> opportunities. Feel free to reach out for collaborations or just to say hi.
+        </p>
+        <div className="contact-links">
+          <a href={`mailto:${DATA.email}`} className="contact-link">
+            <span className="contact-link-icon">✉</span>
+            <span className="contact-link-label">{DATA.email}</span>
+          </a>
+          <a href={`tel:${DATA.phone}`} className="contact-link">
+            <span className="contact-link-icon">✆</span>
+            <span className="contact-link-label">{DATA.phone}</span>
+          </a>
+          <a href={DATA.linkedin} className="contact-link" target="_blank" rel="noopener noreferrer">
+            <span className="contact-link-icon">in</span>
+            <span className="contact-link-label">LinkedIn Profile</span>
+          </a>
+          <a href={DATA.github} className="contact-link" target="_blank" rel="noopener noreferrer">
+            <span className="contact-link-icon">⌥</span>
+            <span className="contact-link-label">GitHub Profile</span>
+          </a>
+          <a href={DATA.paper} className="contact-link" target="_blank" rel="noopener noreferrer">
+            <span className="contact-link-icon">◈</span>
+            <span className="contact-link-label">Published Research Paper</span>
+          </a>
+          <a href="uploads/cv.pdf" download className="btn-primary" style={{marginTop:'8px', display:'block', textAlign:'center'}}>Download CV</a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Footer() {
+  return (
+    <footer>
+      <p>© 2025 Debashree Priya Sahoo</p>
+      <p>Built with precision · IIT Kanpur</p>
+    </footer>
+  );
+}
+
+// ── TWEAKS ───────────────────────────────────────────────────────────────────
+function TweaksPanel({ profileSrc, setProfileSrc }) {
+  const [tweaks, setTweaks] = React.useState(TWEAK_DEFAULTS);
+  const [show, setShow] = React.useState(false);
+  const profileInputRef = React.useRef();
+
+  React.useEffect(() => {
+    window.addEventListener('message', (e) => {
+      if (e.data?.type === '__activate_edit_mode') setShow(true);
+      if (e.data?.type === '__deactivate_edit_mode') setShow(false);
+    });
+    window.parent.postMessage({ type: '__edit_mode_available' }, '*');
+  }, []);
+
+  function update(key, val) {
+    const next = { ...tweaks, [key]: val };
+    setTweaks(next);
+    window.parent.postMessage({ type: '__edit_mode_set_keys', edits: next }, '*');
+    if (key === 'accentColor') {
+      document.documentElement.style.setProperty('--accent', val);
+    }
+  }
+
+  function handleProfileUpload(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => setProfileSrc(ev.target.result);
+    reader.readAsDataURL(file);
+  }
+
+  return (
+    <div className={`tweaks-panel ${show ? 'active' : ''}`}>
+      <h3>Tweaks</h3>
+      <div className="tweak-divider" />
+      <div className="tweak-row">
+        <label className="tweak-label">Accent Color</label>
+        <input type="color" value={tweaks.accentColor} onChange={e => update('accentColor', e.target.value)} style={{width:'100%', height:'36px', background:'none', border:'1px solid var(--border)', cursor:'pointer'}} />
+      </div>
+      <div className="tweak-row">
+        <label className="tweak-label">Profile Photo</label>
+        <input ref={profileInputRef} type="file" accept="image/*" style={{display:'none'}} onChange={handleProfileUpload} />
+        <button className="tweak-file-btn" onClick={() => profileInputRef.current.click()}>
+          {profileSrc ? '✓ Photo Uploaded — Change' : '+ Upload Photo'}
+        </button>
+      </div>
+      <div className="tweak-divider" />
+      <p style={{fontSize:'12px', color:'var(--text-dim)', lineHeight:'1.6'}}>
+        To add new projects, edit the <code style={{color:'var(--accent)'}}>DATA.projects</code> array in the HTML source.
+      </p>
+    </div>
+  );
+}
+
+// ── APP ──────────────────────────────────────────────────────────────────────
+function App() {
+  const [profileSrc, setProfileSrc] = React.useState(null);
+  return (
+    <>
+      <Nav />
+      <Hero profileSrc={profileSrc} />
+      <About />
+      <Experience />
+      <Projects />
+      <Skills />
+      <Education />
+      <Achievements />
+      <Contact />
+      <Footer />
+      <TweaksPanel profileSrc={profileSrc} setProfileSrc={setProfileSrc} />
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+
+<div id="root"></div>
+</body>
+</html>
